@@ -1,21 +1,18 @@
 const mongoose = require('mongoose');
+require('dotenv').config();
 
+const conexion = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
 
-const conexion =  async()=>{
+    console.log(" Conectado correctamente a MongoDB Atlas");
+  } catch (error) {
+    console.error(" Error al conectar a la base de datos:", error.message);
+    throw new Error("No se puede conectar a la base de datos");
+  }
+};
 
-    try{
-       await mongoose.connect("mongodb://localhost:27018/mi_blog")
-
-       console.log("Conectado a la base de datos mi blog!!");
-    }catch(error)
-    {
-        console.log(error);
-        throw new Error("No se puede conectar a la  base de datos")
-
-    }
-
-}
-
-module.exports = {
-    conexion
-}
+module.exports = { conexion };
